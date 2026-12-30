@@ -1,6 +1,6 @@
 # FrameBreak · 人物出框
 
-[MIT](LICENSE) · [安装方法](#在-codex-中使用) · [命令行示例](#在仓库里直接运行)
+[下载最新版](https://github.com/y894596778-bit/frame-break/releases/latest) · [安装方法](#在-codex-中使用) · [命令行示例](#在仓库里直接运行) · [MIT](LICENSE)
 
 A local Codex skill for portrait cutouts, layered triptychs and editable PSD covers. Runs on CPU.
 
@@ -14,17 +14,19 @@ A local Codex skill for portrait cutouts, layered triptychs and editable PSD cov
 
 ## 在 Codex 中使用
 
-准备 Node.js 20 或更高版本及 npm。在解压后的项目根目录打开终端。
+需要 [Node.js](https://nodejs.org/) 20 或更高版本及 npm。下载 [FrameBreak v0.1.0 压缩包](https://github.com/y894596778-bit/frame-break/releases/download/v0.1.0/FrameBreak-v0.1.0.zip)，解压后在包含 `install.cjs` 的文件夹打开终端。
 
 ```sh
 node install.cjs
 ```
 
-安装器从锁文件安装依赖，下载并校验模型和字体，再写入 `$CODEX_HOME/skills/frame-break`，未设置时使用用户目录下的 `.codex/skills/frame-break`。它遇到同名目录会退出并保留已有安装。只想试用时可指定独立目录，例如 `node install.cjs --dir "./out/skills"`。
+看到 `Installed` 和安装路径后，重启 Codex。在新对话中输入 `$frame-break` 即可调用。
+
+安装器从锁文件安装依赖，下载并校验模型和字体，再写入 `$CODEX_HOME/skills/frame-break`，未设置时使用用户目录下的 `.codex/skills/frame-break`。遇到同名目录时会退出并保留已有安装。`node install.cjs --dir "./out/skills"` 仅用于独立试装，供 Codex 直接调用时请使用默认路径。
 
 上游资源连接不畅时可以运行 `node install.cjs --mirror`。该选项只将模型和字体切换到 HF Mirror 和 jsDelivr，校验标准保持一致。已具备两个资源文件时，可用 `node install.cjs --from "./verified-files"` 导入，npm 仍需能获取对应平台的依赖。
 
-重新启动 Codex，附上照片，输入类似这样的请求。
+附上照片，输入类似这样的请求。
 
 > 用 $frame-break 把这三张照片做成 3:4 封面。雪山在上、人物居中、湖面在下。让头发压住上面一格，把白色思源宋体“山野来信”放在人物背后。先看三种构图，选好后给我可编辑 PSD。
 
@@ -92,7 +94,7 @@ node scripts/setup.cjs --check
 npm test
 ```
 
-测试覆盖输入限制、灰度和透明蒙版、异常轮廓、四种比例、单图边框、中文路径、透明抠图、PSD 回读以及示例图实际推理。最后一项需要仓库内的示例文件。Windows x64、Node 24 已实测，macOS 和 Linux 待验证。[跨平台工作流](.github/workflows/cover-test.yml) 包含三个系统、Node 20 和 24。
+测试覆盖输入限制、灰度和透明蒙版、异常轮廓、四种比例、单图边框、中文路径、透明抠图、PSD 回读以及示例图实际推理。最后一项需要仓库内的示例文件。[跨平台工作流](.github/workflows/cover-test.yml) 在 Windows、macOS 和 Ubuntu 上分别运行 Node.js 20 和 24，包含从空目录安装和示例渲染。[查看各平台的测试记录](https://github.com/y894596778-bit/frame-break/actions/workflows/cover-test.yml)。
 
 ## 许可和依赖
 
