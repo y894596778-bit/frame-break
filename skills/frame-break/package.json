@@ -1,0 +1,21 @@
+{
+  "name": "frame-break",
+  "description": "Local portrait matting and layered cover layout for Codex",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.cjs",
+    "test": "node --test scripts/test.cjs",
+    "cover": "node scripts/cover.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "ag-psd": "34.4.1",
+    "onnxruntime-web": "1.22.0",
+    "pngjs": "7.0.0"
+  }
+}

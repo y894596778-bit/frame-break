@@ -1,0 +1,4 @@
+interface:
+  display_name: "FrameBreak · 人物出框"
+  short_description: "用单张人像或三张实拍照片，自动抠图、排版，让人物跨过画框并压住标题"
+  default_prompt: "用 $frame-break 给我的照片做一张人物出框、标题在人物身后的封面。"

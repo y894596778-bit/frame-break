@@ -1,0 +1,33 @@
+name: Cover regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+        working-directory: skills/frame-break
+      - run: node scripts/setup.cjs
+        working-directory: skills/frame-break
+      - run: npm test
+        working-directory: skills/frame-break
+      - run: node install.cjs --dir "out/skill test" --from skills/frame-break/.resources
+      - run: node "out/skill test/frame-break/scripts/cover.cjs" --sheet examples/alpine.png --title "山野来信" --width 810 --out out/demo
