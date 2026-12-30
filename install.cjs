@@ -31,6 +31,7 @@ function install() {
   const manifest = [
     'agents/openai.yaml',
     'SKILL.md',
+    'LICENSE',
     'package.json',
     'package-lock.json',
     ...['cover', 'layout', 'matte', 'psd', 'setup', 'title', 'test'].map(

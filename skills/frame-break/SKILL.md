@@ -1,5 +1,6 @@
 ---
 name: frame-break
+license: MIT
 description: "从本地人像照片制作人物出框、破框或文字在人物身后的分层封面。适合单图、三张横图竖拼和已等分的三拼底图，支持思源宋体、透明人物前景、可编辑标题 PSD 和多尺寸预览。Use for portrait pop-out covers and type behind the subject."
 ---
 

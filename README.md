@@ -1,5 +1,9 @@
 # FrameBreak · 人物出框
 
+[MIT](LICENSE) · [安装方法](#在-codex-中使用) · [命令行示例](#在仓库里直接运行)
+
+A local Codex skill for portrait cutouts, layered triptychs and editable PSD covers. Runs on CPU.
+
 用一张人像或三张照片，把人物放到标题前面。头发可以越过分格线，背景照片保持连续。适合旅行封面、户外笔记和横版视频封面。
 
 | 原始三拼 | 自动出框与排版 |
@@ -23,6 +27,10 @@ node install.cjs
 重新启动 Codex，附上照片，输入类似这样的请求。
 
 > 用 $frame-break 把这三张照片做成 3:4 封面。雪山在上、人物居中、湖面在下。让头发压住上面一格，把白色思源宋体“山野来信”放在人物背后。先看三种构图，选好后给我可编辑 PSD。
+
+如果素材来自视频，请先提供视频文件或已导出的原帧。可以请 Codex 用本地视频工具先选帧，再调用本技能处理图片。
+
+> 请从这段视频截取大景、人物近景和氛围空镜各一张，保留原片色调。用 $frame-break 做 3:4 竖版三拼，人物头顶稍微压住上格，标题放在人物背后。先给我三版预览，保留原剪辑。
 
 ## 在仓库里直接运行
 
@@ -86,9 +94,11 @@ npm test
 
 测试覆盖输入限制、灰度和透明蒙版、异常轮廓、四种比例、单图边框、中文路径、透明抠图、PSD 回读以及示例图实际推理。最后一项需要仓库内的示例文件。Windows x64、Node 24 已实测，macOS 和 Linux 待验证。[跨平台工作流](.github/workflows/cover-test.yml) 包含三个系统、Node 20 和 24。
 
-## 依赖和发布状态
+## 许可和依赖
+
+FrameBreak 源码和文档采用 [MIT 许可证](LICENSE)。使用、修改和商用时请遵循许可条款，在分发代码副本或实质部分时保留版权及许可声明。该许可仅覆盖本项目授出的权利。第三方资源按各自的许可使用，使用者的输入照片不随代码授权。
 
 - 模型采用 [MODNet](https://github.com/ZHKKKe/MODNet) 的 [Xenova ONNX 版本](https://huggingface.co/Xenova/modnet/blob/main/onnx/model.onnx)，上游标注 Apache-2.0。预处理参考[模型配置](https://huggingface.co/Xenova/modnet/blob/main/preprocessor_config.json)。
 - 默认字体来自 [Adobe 思源宋体](https://github.com/adobe-fonts/source-han-serif)，详见[字体许可](https://github.com/adobe-fonts/source-han-serif/blob/release/LICENSE.txt)。
 - 渲染使用 @napi-rs/canvas、ag-psd、onnxruntime-web 和 pngjs。依赖版本与来源在 [package-lock.json](skills/frame-break/package-lock.json)。
-- 源码包不包含模型、字体、npm 依赖或私人照片。本版本尚未指定源码开源许可证，包标记为 `private` 和 `UNLICENSED`。
+- 源码包不包含模型、字体、npm 依赖或私人照片。示例图由 AI 生成，仅作功能演示。

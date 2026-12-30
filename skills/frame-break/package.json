@@ -3,7 +3,7 @@
   "description": "Local portrait matting and layered cover layout for Codex",
   "version": "0.1.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },
